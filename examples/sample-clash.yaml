@@ -1,0 +1,11 @@
+port: 7890
+socks-port: 7891
+allow-lan: false
+mode: rule
+log-level: info
+proxies:
+  - { name: "Sample-SS", type: ss, server: 1.2.3.4, port: 8388, cipher: aes-128-gcm, password: "testpass" }
+proxy-groups:
+  - { name: "Proxy", type: select, proxies: ["Sample-SS"] }
+rules:
+  - MATCH,Proxy
